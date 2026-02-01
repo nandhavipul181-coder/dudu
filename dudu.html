@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bubu</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+        }
+
+        #container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .hidden { display: none; }
+        h1 { color: #d63384; }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #adb5bd; color: white; position: relative; }
+        .nextBtn { background-color: #ff85a1; color: white; }
+
+        /* Memories Section */
+        .photo-frame {
+            width: 100%;
+            height: 300px;
+            background-color: #eee;
+            border-radius: 15px;
+            margin: 15px 0;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gift-text { font-size: 1.4rem; color: #c9184a; font-weight: bold; }
+
+        /* Animation */
+        .bear { font-size: 100px; animation: bounce 0.6s infinite alternate; }
+        @keyframes bounce { from { transform: scale(1); } to { transform: scale(1.1); } }
+        
+        .heart-rain {
+            position: fixed; top: -10%; font-size: 24px;
+            animation: fall 3s linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="ask-section">
+            <div style="font-size: 60px;">💍</div>
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="nextStep(1)">YES!</button>
+                <button id="noBtn" onmouseover="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div id="gift1" class="hidden">
+            <h1>🎁 Gift #1</h1>
+            <p class="gift-text">"Love u my precious wife. I will always be with you, forever and ever." ❤️</p>
+            <button class="nextBtn" onclick="nextStep(2)">Open Next Gift ➔</button>
+        </div>
+
+        <div id="gift2" class="hidden">
+            <h1>🎁 Gift #2</h1>
+            <div class="bear">😘</div>
+            <p class="gift-text">MWAH! A big kiss for you!</p>
+            <button class="nextBtn" onclick="nextStep(3)">See Final Gift ➔</button>
+        </div>
+
+        <div id="gift3" class="hidden">
+            <h1>📸 Our Memories</h1>
+            <img src="https://image2url.com/r2/default/images/1769964182959-5f899e3d-b74c-4e3a-a1f2-0374394a2e0f.jpeg" alt="image" loading="lazy" />>
+            <p class="gift-text">Every moment with you is a treasure.</p>
+            <button class="nextBtn" onclick="nextStep(4)">See My Message ➔</button>
+        </div>
+
+        <div id="final-section" class="hidden">
+            <div class="bear">🐻</div>
+            <h1 style="color: #ff4d6d;">Love u Bubu! 💋</h1>
+            <p>You make my heart skip a beat!</p>
+        </div>
+    </div>
+
+    <script>
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * 80 + 'vw';
+            btn.style.top = Math.random() * 80 + 'vh';
+        }
+
+        function nextStep(step) {
+            // Hide all sections
+            document.getElementById('ask-section').classList.add('hidden');
+            document.getElementById('gift1').classList.add('hidden');
+            document.getElementById('gift2').classList.add('hidden');
+            document.getElementById('gift3').classList.add('hidden');
+
+            // Show current step
+            if(step === 1) {
+                document.getElementById('gift1').classList.remove('hidden');
+                startHearts();
+            } else if(step === 2) {
+                document.getElementById('gift2').classList.remove('hidden');
+            } else if(step === 3) {
+                document.getElementById('gift3').classList.remove('hidden');
+            } else if(step === 4) {
+                document.getElementById('final-section').classList.remove('hidden');
+            }
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart-rain';
+                heart.style.left = Math.random() * 100 + 'vw';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
